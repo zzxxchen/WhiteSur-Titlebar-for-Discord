@@ -2,7 +2,7 @@
  * @name WhiteSur Titlebar for Discord
  * @description WhiteSur / macOS traffic-light window buttons for Discord's custom titlebar. Only the window controls are restyled; every other Discord surface is left untouched.
  * @author zzxxchen
- * @version 1.0.1
+ * @version 1.0.2
  * @source https://github.com/zzxxchen/WhiteSur-Titlebar-for-Discord
  */
 
@@ -14,7 +14,7 @@
 
 	/* Size and spacing of the traffic lights */
 	--titlebar-button-size: 16px;
-	--titlebar-button-spacing: 10px;
+	--titlebar-button-spacing: 8px;
 
 	/* Gap between the buttons and the right window edge.
 	   Discord's titlebar leaves about 8px above the buttons, so the same
@@ -48,7 +48,7 @@
 }
 
 [class*="winButtons_"] {
-	gap: var(--titlebar-button-spacing, 10px) !important;
+	gap: var(--titlebar-button-spacing, 8px) !important;
 	width: max-content !important;
 	display: flex !important;
 	align-items: center !important;

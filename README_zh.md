@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 
 	/* 交通灯大小与间距 */
 	--titlebar-button-size: 16px;
-	--titlebar-button-spacing: 10px;
+	--titlebar-button-spacing: 8px;
 }
 ```
 
