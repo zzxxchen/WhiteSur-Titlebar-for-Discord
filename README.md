@@ -66,7 +66,7 @@ Both variants expose the same button controls:
 
 	/* traffic light size and gap */
 	--titlebar-button-size: 16px;
-	--titlebar-button-spacing: 8px;
+	--titlebar-button-spacing: 6px;
 }
 ```
 
