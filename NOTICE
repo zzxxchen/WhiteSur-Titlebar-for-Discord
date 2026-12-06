@@ -1,0 +1,31 @@
+WhiteSur Titlebar for Discord
+==============================
+
+Copyright (c) 2026 zzxxchen
+
+Based on WhiteSur for Discord
+-----------------------------
+The window-button CSS is extracted from WhiteSur for Discord by zzxxchen:
+
+https://github.com/zzxxchen/WhiteSur-for-Discord
+
+Traffic-light SVG artwork
+-------------------------
+The inline SVG artwork is derived from the WhiteSur GTK theme by vinceliuice,
+distributed under the MIT License:
+
+https://github.com/vinceliuice/WhiteSur-gtk-theme
+https://github.com/vinceliuice/WhiteSur-gtk-theme/blob/master/COPYING
+
+The theme's CSS and the bundled SVG artwork are distributed under the MIT
+License (see LICENSE).
+
+WhiteSur
+--------
+WhiteSur is a GTK theme by vinceliuice. This project follows the WhiteSur
+visual style but is not affiliated with the WhiteSur project.
+
+Discord
+-------
+Discord is a trademark of Discord Inc. This project is not affiliated with
+Discord.

@@ -1,0 +1,72 @@
+# WhiteSur Titlebar for Discord
+
+[English](README.md) | [中文](README_zh.md)
+
+一个独立的 Discord 主题：**只把窗口控制按钮**换成 WhiteSur / macOS 风格的交通灯。Discord 的其他部分——配色、布局、侧栏、字体、对话框——全部保持原样。
+
+![WhiteSur 交通灯窗口按钮](assets/preview/buttons-light.png)
+
+它来自 [WhiteSur for Discord](https://github.com/zzxxchen/WhiteSur-for-Discord) 的标题栏部分，抽成了一个自包含的小主题，可以叠加在任何其他 Discord 主题之上。
+
+## 环境要求
+
+- [Vesktop](https://github.com/Vencord/Vesktop)，并在 **设置 → Vesktop Settings → Discord Titlebar** 中启用 Discord 标题栏。
+
+  窗口按钮位于 Discord 自绘的标题栏里。如果不启用，窗口按钮由系统绘制，主题没有可修改的对象。
+
+- 建议将 Discord 界面语言设为 **English (US)**。窗口最大化时，还原图标通过 Discord 的 `Restore` aria-label 识别。
+
+## 安装
+
+### 在线主题
+
+在 **设置 → 主题 → 在线主题** 中填入：
+
+```text
+https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/whitesur-titlebar.theme.css
+```
+
+### 本地主题
+
+把 `whitesur-titlebar.theme.css` 放进 `~/.config/vesktop/themes`，然后在 **设置 → 主题** 中启用。
+
+## 配置
+
+主题暴露了几个 CSS 变量。可以在 `~/.config/vesktop/themes` 里另建一个主题文件覆盖它们，也可以写在 Vesktop 的自定义 CSS 中：
+
+```css
+:root {
+	/* 用 `none` 隐藏按钮，用 `flex` 显示按钮 */
+	--titlebar-close-button: flex;
+	--titlebar-maximize-button: flex;
+	--titlebar-minimize-button: flex;
+
+	/* 交通灯大小与间距 */
+	--titlebar-button-size: 16px;
+	--titlebar-button-spacing: 10px;
+}
+```
+
+按钮保持在右侧，顺序与 Discord 原生一致：最小化、最大化、关闭。
+
+## 原理
+
+主题使用 `[class*="winButton_"]` 这样的属性选择器定位 Discord 生成的窗口按钮类名，因此 Discord 更新类名哈希后依然有效。它只改动窗口按钮本身：隐藏原来的 SVG 和伪元素图标，把 WhiteSur 交通灯图形绘制为按钮背景。
+
+包含窗口聚焦 / 未聚焦、亮色 / 暗色状态。
+
+## 说明
+
+- Discord 的实验性功能可能改变标题栏 DOM。如果按钮样式失效，欢迎提交 issue。
+- 只美化窗口按钮。收件箱、帮助等标题栏图标保持原样。
+- 主题是纯 CSS，不修改 Discord 的任何文件。
+
+## 卸载
+
+在 **设置 → 主题** 中移除主题（或删除本地文件），然后重新加载 Discord。
+
+## 许可证与署名
+
+以 MIT License 发布。见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
+
+交通灯 SVG 素材来自 [vinceliuice/WhiteSur-gtk-theme](https://github.com/vinceliuice/WhiteSur-gtk-theme)。WhiteSur 是 vinceliuice 的 GTK 主题，本项目与其无隶属关系。Discord 是 Discord Inc. 的商标，本项目与 Discord 无隶属关系。
