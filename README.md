@@ -83,11 +83,19 @@ The left variant additionally exposes the distance from the window's top-left co
 }
 ```
 
+The right variant sets the gap to the right edge to match the gap above the buttons:
+
+```css
+:root {
+	--titlebar-buttons-right-gap: 8px;
+}
+```
+
 Override these in a second theme file in `~/.config/vesktop/themes`, or in Vesktop's custom CSS.
 
 ## How it works
 
-The theme targets Discord's generated window-button classes with attribute selectors such as `[class*="winButton_"]`, so it keeps working when Discord changes the class hashes. Only the window controls are touched: the stock SVG and pseudo-element icon are hidden, and the WhiteSur traffic-light artwork is drawn as the button background.
+The theme targets Discord's generated window-button classes with attribute selectors such as `[class*="winButton_"]`, so it keeps working when Discord changes the class hashes. Only the window controls are touched: the stock SVG and pseudo-element icon are hidden, and the WhiteSur traffic-light artwork is drawn as the button background. In the right variant the button group gets a small right margin so the horizontal gap matches the gap above the buttons.
 
 The left variant uses `position: fixed` to detach the button group from the right-anchored titlebar and place it at the top-left with equal insets from the top and left edges, then reorders the buttons with flex `order`. It is generated from the right variant by `scripts/build-left.py`.
 

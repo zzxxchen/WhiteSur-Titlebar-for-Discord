@@ -83,11 +83,19 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 }
 ```
 
+右侧版本会把到右边缘的间距设成与按钮上方间距相同：
+
+```css
+:root {
+	--titlebar-buttons-right-gap: 8px;
+}
+```
+
 可以在 `~/.config/vesktop/themes` 里另建一个主题文件覆盖它们，也可以写在 Vesktop 的自定义 CSS 中。
 
 ## 原理
 
-主题使用 `[class*="winButton_"]` 这样的属性选择器定位 Discord 生成的窗口按钮类名，因此 Discord 更新类名哈希后依然有效。它只改动窗口按钮本身：隐藏原来的 SVG 和伪元素图标，把 WhiteSur 交通灯图形绘制为按钮背景。
+主题使用 `[class*="winButton_"]` 这样的属性选择器定位 Discord 生成的窗口按钮类名，因此 Discord 更新类名哈希后依然有效。它只改动窗口按钮本身：隐藏原来的 SVG 和伪元素图标，把 WhiteSur 交通灯图形绘制为按钮背景。右侧版本会给按钮组加一点右边距，使到右边缘的间距与按钮上方的间距一致。
 
 左侧版本用 `position: fixed` 把按钮组从右侧标题栏脱离，按到上边缘与左边缘等距的方式固定到左上角，再用 flex `order` 调整按钮顺序。它由 `scripts/build-left.py` 从右侧版本生成。
 
