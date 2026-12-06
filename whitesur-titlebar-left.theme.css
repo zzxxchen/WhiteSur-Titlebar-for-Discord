@@ -2,7 +2,7 @@
  * @name WhiteSur Titlebar for Discord (Left)
  * @description WhiteSur / macOS traffic-light window buttons for Discord's custom titlebar, placed on the left in close / minimize / maximize order. Only the window controls are restyled; every other Discord surface is left untouched.
  * @author zzxxchen
- * @version 1.0.3
+ * @version 1.0.4
  * @source https://github.com/zzxxchen/WhiteSur-Titlebar-for-Discord
  */
 
@@ -185,7 +185,7 @@ body.theme-dark:not(.app-focused) [class*="winButtonMinMax_"]:first-child:hover 
 
 :root {
 	/* Horizontal distance from the left window edge */
-	--titlebar-buttons-inset: 16px;
+	--titlebar-buttons-inset: 8px;
 	--titlebar-buttons-left: var(--titlebar-buttons-inset);
 
 	/* Vertically center the traffic lights inside Discord's titlebar */
@@ -194,7 +194,7 @@ body.theme-dark:not(.app-focused) [class*="winButtonMinMax_"]:first-child:hover 
 
 	/* Move the back/forward arrows clear of the traffic lights */
 	--titlebar-nav-offset: 88px;
-	--titlebar-nav-top: 6px;
+	--titlebar-nav-top: 0px;
 
 	/* Inset the help/inbox icons from the right window edge */
 	--titlebar-trailing-inset: 12px;
@@ -203,7 +203,7 @@ body.theme-dark:not(.app-focused) [class*="winButtonMinMax_"]:first-child:hover 
 [class*="winButtons_"] {
 	position: fixed !important;
 	top: var(--titlebar-buttons-top, 8px) !important;
-	left: var(--titlebar-buttons-left, var(--titlebar-buttons-inset, 16px)) !important;
+	left: var(--titlebar-buttons-left, var(--titlebar-buttons-inset, 8px)) !important;
 	right: auto !important;
 	bottom: auto !important;
 	z-index: 102 !important;
@@ -212,7 +212,7 @@ body.theme-dark:not(.app-focused) [class*="winButtonMinMax_"]:first-child:hover 
 
 /* Keep the navigation arrows to the right of the traffic lights. */
 [class*="backForwardButtons_"] {
-	transform: translate(var(--titlebar-nav-offset, 88px), var(--titlebar-nav-top, 6px)) !important;
+	transform: translate(var(--titlebar-nav-offset, 88px), var(--titlebar-nav-top, 0px)) !important;
 }
 
 /* Keep the help/inbox icons away from the right edge. */

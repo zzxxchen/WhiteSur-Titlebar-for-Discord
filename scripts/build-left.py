@@ -44,7 +44,7 @@ left_layout = """
 
 :root {
 \t/* Horizontal distance from the left window edge */
-\t--titlebar-buttons-inset: 16px;
+\t--titlebar-buttons-inset: 8px;
 \t--titlebar-buttons-left: var(--titlebar-buttons-inset);
 
 \t/* Vertically center the traffic lights inside Discord's titlebar */
@@ -53,7 +53,7 @@ left_layout = """
 
 \t/* Move the back/forward arrows clear of the traffic lights */
 \t--titlebar-nav-offset: 88px;
-\t--titlebar-nav-top: 6px;
+\t--titlebar-nav-top: 0px;
 
 \t/* Inset the help/inbox icons from the right window edge */
 \t--titlebar-trailing-inset: 12px;
@@ -62,7 +62,7 @@ left_layout = """
 [class*="winButtons_"] {
 \tposition: fixed !important;
 \ttop: var(--titlebar-buttons-top, 8px) !important;
-\tleft: var(--titlebar-buttons-left, var(--titlebar-buttons-inset, 16px)) !important;
+\tleft: var(--titlebar-buttons-left, var(--titlebar-buttons-inset, 8px)) !important;
 \tright: auto !important;
 \tbottom: auto !important;
 \tz-index: 102 !important;
@@ -71,7 +71,7 @@ left_layout = """
 
 /* Keep the navigation arrows to the right of the traffic lights. */
 [class*="backForwardButtons_"] {
-\ttransform: translate(var(--titlebar-nav-offset, 88px), var(--titlebar-nav-top, 6px)) !important;
+\ttransform: translate(var(--titlebar-nav-offset, 88px), var(--titlebar-nav-top, 0px)) !important;
 }
 
 /* Keep the help/inbox icons away from the right edge. */

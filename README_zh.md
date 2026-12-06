@@ -75,7 +75,7 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 ```css
 :root {
 	/* 到左边缘的距离 */
-	--titlebar-buttons-inset: 16px;
+	--titlebar-buttons-inset: 8px;
 
 	/* 在 Discord 标题栏内垂直居中 */
 	--titlebar-bar-height: 32px;
@@ -83,7 +83,7 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 
 	/* 把前进/后退箭头向右移，避开交通灯 */
 	--titlebar-nav-offset: 88px;
-	--titlebar-nav-top: 6px;
+	--titlebar-nav-top: 0px;
 
 	/* 让 help / inbox 图标离右边缘远一点 */
 	--titlebar-trailing-inset: 12px;

@@ -75,7 +75,7 @@ The left variant vertically centers the buttons and keeps the rest of the titleb
 ```css
 :root {
 	/* distance from the left edge */
-	--titlebar-buttons-inset: 16px;
+	--titlebar-buttons-inset: 8px;
 
 	/* vertical centering inside Discord's titlebar */
 	--titlebar-bar-height: 32px;
@@ -83,7 +83,7 @@ The left variant vertically centers the buttons and keeps the rest of the titleb
 
 	/* move the back/forward arrows right, clear of the traffic lights */
 	--titlebar-nav-offset: 88px;
-	--titlebar-nav-top: 6px;
+	--titlebar-nav-top: 0px;
 
 	/* keep the help/inbox icons away from the right edge */
 	--titlebar-trailing-inset: 12px;
