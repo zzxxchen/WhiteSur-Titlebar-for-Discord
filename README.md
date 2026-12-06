@@ -4,7 +4,20 @@
 
 A standalone Discord theme that replaces **only the window control buttons** with WhiteSur / macOS style traffic lights. Everything else — Discord colors, layout, sidebars, fonts and dialogs — is left exactly as it is.
 
-![WhiteSur traffic-light window buttons](assets/preview/buttons-light.png)
+Two independent variants are provided:
+
+| Theme file | Position | Button order |
+| --- | --- | --- |
+| `whitesur-titlebar.theme.css` | top-right | minimize / maximize / close (Discord native) |
+| `whitesur-titlebar-left.theme.css` | top-left | close / minimize / maximize (macOS / WhiteSur) |
+
+**Right variant**
+
+![WhiteSur traffic lights on the right](assets/preview/buttons-right.png)
+
+**Left variant**
+
+![WhiteSur traffic lights on the left](assets/preview/buttons-left.png)
 
 This is the titlebar part of [WhiteSur for Discord](https://github.com/zzxxchen/WhiteSur-for-Discord) extracted into a small, self-contained theme, so it can be layered on top of any other Discord theme.
 
@@ -18,21 +31,31 @@ This is the titlebar part of [WhiteSur for Discord](https://github.com/zzxxchen/
 
 ## Installation
 
+Pick **one** variant and enable only that one.
+
 ### Online theme
 
-Copy this URL into **Settings → Themes → Online Themes**:
+Copy the URL of the variant you want into **Settings → Themes → Online Themes**:
+
+Right:
 
 ```text
 https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/whitesur-titlebar.theme.css
 ```
 
+Left:
+
+```text
+https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/whitesur-titlebar-left.theme.css
+```
+
 ### Local theme
 
-Put `whitesur-titlebar.theme.css` into `~/.config/vesktop/themes` and enable it in **Settings → Themes**.
+Put the chosen file into `~/.config/vesktop/themes` and enable it in **Settings → Themes**. Do not enable both variants at the same time.
 
 ## Configuration
 
-The theme exposes a few CSS variables. Override them in a second theme file in `~/.config/vesktop/themes`, or in Vesktop's custom CSS:
+Both variants expose the same button controls:
 
 ```css
 :root {
@@ -47,11 +70,22 @@ The theme exposes a few CSS variables. Override them in a second theme file in `
 }
 ```
 
-The buttons stay on the right, in Discord's native order: minimize, maximize, close.
+The left variant additionally exposes the distance from the window's top-left corner:
+
+```css
+:root {
+	--titlebar-buttons-top: 10px;
+	--titlebar-buttons-left: 16px;
+}
+```
+
+Override these in a second theme file in `~/.config/vesktop/themes`, or in Vesktop's custom CSS.
 
 ## How it works
 
 The theme targets Discord's generated window-button classes with attribute selectors such as `[class*="winButton_"]`, so it keeps working when Discord changes the class hashes. Only the window controls are touched: the stock SVG and pseudo-element icon are hidden, and the WhiteSur traffic-light artwork is drawn as the button background.
+
+The left variant uses `position: fixed` to detach the button group from the right-anchored titlebar and place it at the top-left, then reorders the buttons with flex `order`. It is generated from the right variant by `scripts/build-left.py`.
 
 Focused / unfocused and light / dark variants are included.
 
@@ -59,6 +93,8 @@ Focused / unfocused and light / dark variants are included.
 
 - Discord experiments can change the titlebar DOM. If the buttons ever stop being styled, please open an issue.
 - Only the window buttons are restyled. Inbox, help and other titlebar icons are left alone.
+- In the left variant those other icons stay on the right, so they sit slightly closer to the window edge where the buttons used to be.
+- If another plugin occupies the top-left corner, adjust `--titlebar-buttons-top` and `--titlebar-buttons-left`.
 - The theme is pure CSS and does not modify any Discord files.
 
 ## Uninstall

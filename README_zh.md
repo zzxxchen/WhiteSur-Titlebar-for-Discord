@@ -4,7 +4,20 @@
 
 一个独立的 Discord 主题：**只把窗口控制按钮**换成 WhiteSur / macOS 风格的交通灯。Discord 的其他部分——配色、布局、侧栏、字体、对话框——全部保持原样。
 
-![WhiteSur 交通灯窗口按钮](assets/preview/buttons-light.png)
+提供两个独立的主题文件：
+
+| 主题文件 | 位置 | 按钮顺序 |
+| --- | --- | --- |
+| `whitesur-titlebar.theme.css` | 右上角 | 最小化 / 最大化 / 关闭（Discord 原生） |
+| `whitesur-titlebar-left.theme.css` | 左上角 | 关闭 / 最小化 / 最大化（macOS / WhiteSur） |
+
+**右侧版本**
+
+![WhiteSur 交通灯在右侧](assets/preview/buttons-right.png)
+
+**左侧版本**
+
+![WhiteSur 交通灯在左侧](assets/preview/buttons-left.png)
 
 它来自 [WhiteSur for Discord](https://github.com/zzxxchen/WhiteSur-for-Discord) 的标题栏部分，抽成了一个自包含的小主题，可以叠加在任何其他 Discord 主题之上。
 
@@ -18,21 +31,31 @@
 
 ## 安装
 
+选择**其中一个**版本，只启用一个。
+
 ### 在线主题
 
-在 **设置 → 主题 → 在线主题** 中填入：
+在 **设置 → 主题 → 在线主题** 中填入对应版本的 URL：
+
+右侧：
 
 ```text
 https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/whitesur-titlebar.theme.css
 ```
 
+左侧：
+
+```text
+https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/whitesur-titlebar-left.theme.css
+```
+
 ### 本地主题
 
-把 `whitesur-titlebar.theme.css` 放进 `~/.config/vesktop/themes`，然后在 **设置 → 主题** 中启用。
+把选中的文件放进 `~/.config/vesktop/themes`，然后在 **设置 → 主题** 中启用。不要同时启用两个版本。
 
 ## 配置
 
-主题暴露了几个 CSS 变量。可以在 `~/.config/vesktop/themes` 里另建一个主题文件覆盖它们，也可以写在 Vesktop 的自定义 CSS 中：
+两个版本都支持这些按钮变量：
 
 ```css
 :root {
@@ -47,11 +70,22 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 }
 ```
 
-按钮保持在右侧，顺序与 Discord 原生一致：最小化、最大化、关闭。
+左侧版本额外提供到窗口左上角的距离：
+
+```css
+:root {
+	--titlebar-buttons-top: 10px;
+	--titlebar-buttons-left: 16px;
+}
+```
+
+可以在 `~/.config/vesktop/themes` 里另建一个主题文件覆盖它们，也可以写在 Vesktop 的自定义 CSS 中。
 
 ## 原理
 
 主题使用 `[class*="winButton_"]` 这样的属性选择器定位 Discord 生成的窗口按钮类名，因此 Discord 更新类名哈希后依然有效。它只改动窗口按钮本身：隐藏原来的 SVG 和伪元素图标，把 WhiteSur 交通灯图形绘制为按钮背景。
+
+左侧版本用 `position: fixed` 把按钮组从右侧标题栏脱离并固定到左上角，再用 flex `order` 调整按钮顺序。它由 `scripts/build-left.py` 从右侧版本生成。
 
 包含窗口聚焦 / 未聚焦、亮色 / 暗色状态。
 
@@ -59,6 +93,8 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 
 - Discord 的实验性功能可能改变标题栏 DOM。如果按钮样式失效，欢迎提交 issue。
 - 只美化窗口按钮。收件箱、帮助等标题栏图标保持原样。
+- 左侧版本中，这些其他标题栏图标仍留在右侧，因此会比原来稍微靠近窗口右边缘。
+- 如果左上角被其他插件占用，可以调整 `--titlebar-buttons-top` 和 `--titlebar-buttons-left`。
 - 主题是纯 CSS，不修改 Discord 的任何文件。
 
 ## 卸载
