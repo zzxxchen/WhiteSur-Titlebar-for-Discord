@@ -2,7 +2,7 @@
  * @name WhiteSur Titlebar for Discord (Left)
  * @description WhiteSur / macOS traffic-light window buttons for Discord's custom titlebar, placed on the left in close / minimize / maximize order. Only the window controls are restyled; every other Discord surface is left untouched.
  * @author zzxxchen
- * @version 1.0.7
+ * @version 1.0.8
  * @source https://github.com/zzxxchen/WhiteSur-Titlebar-for-Discord
  */
 
@@ -183,24 +183,6 @@ body.theme-dark:not(.app-focused) [class*="winButtonMinMax_"]:first-child:hover 
 [class*="winButton_"]:focus,
 [class*="winButton_"]:focus-visible {
 	background-color: transparent !important;
-}
-
-/* ===== Maximized restore icon (viewport-size heuristic) ===== */
-/* Discord's custom titlebar does not expose the maximized state to CSS.
-   Infer it from the window size and swap the green button to the restore
-   icon. Adjust these breakpoints if your screen differs. */
-@media (min-width: 1800px) and (min-height: 950px) {
-	:root.app-focused [class*="winButtonMinMax_"]:not(:first-child) {
-		background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxnIHRyYW5zZm9ybT0ibWF0cml4KDMuNzc5NSAwIDAgMy43Nzk1IC0zNDIgLTQ2Ny41MykiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgPHBhdGggZD0ibTkyLjYwNSAxMjcuNjdjMS4wMjI5IDAgMS44NTIxLTAuODI5MTkgMS44NTIxLTEuODUyMSAwLTEuMDIyOS0wLjgyOTItMS44NTIxLTEuODUyMS0xLjg1MjFzLTEuODUyMSAwLjgyOTItMS44NTIxIDEuODUyMSAwLjgyOTIgMS44NTIxIDEuODUyMSAxLjg1MjEiIGZpbGw9IiMyMGE5MzIiIHN0cm9rZS13aWR0aD0iLjc3Nzc4Ii8+CiAgPHBhdGggZD0ibTkyLjYwNSAxMjcuNTRjMC45NDk3OCAwIDEuNzE5OC0wLjc3MDA2IDEuNzE5OC0xLjcxOTggMC0wLjk0OTg2LTAuNzY5OTktMS43MTk4LTEuNzE5OC0xLjcxOTgtMC45NDk4NSAwLTEuNzE5OCAwLjc2OTk5LTEuNzE5OCAxLjcxOTggMCAwLjk0OTc4IDAuNzY5OTkgMS43MTk4IDEuNzE5OCAxLjcxOTgiIGZpbGw9IiMyOGQzM2YiIHN0cm9rZS13aWR0aD0iLjc2NDcxIi8+CiA8L2c+CiA8cGF0aCBkPSJtOC4wMjU0IDMuNDE0MXYzLjU4NTljMCAwLjQxNTUyIDAuNTg0NDggMSAxIDFoMy41ODU5em0tNC42MzY3IDQuNTg1OSA0LjU4NTkgNC41ODU5di0zLjU4NTljMC0wLjQxNTUyLTAuNTg0NDgtMS0xLTF6IiBvcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIzLjc3OTUiLz4KPC9zdmc+Cg==") !important;
-	}
-
-	:root.app-focused [class*="winButtonMinMax_"]:not(:first-child):hover {
-		background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxnIHRyYW5zZm9ybT0ibWF0cml4KDMuNzc5NSAwIDAgMy43Nzk1IC0zNDIgLTQ2Ny41MykiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgPHBhdGggZD0ibTkyLjYwNSAxMjcuNjdjMS4wMjI5IDAgMS44NTIxLTAuODI5MTkgMS44NTIxLTEuODUyMSAwLTEuMDIyOS0wLjgyOTItMS44NTIxLTEuODUyMS0xLjg1MjFzLTEuODUyMSAwLjgyOTItMS44NTIxIDEuODUyMSAwLjgyOTIgMS44NTIxIDEuODUyMSAxLjg1MjEiIGZpbGw9IiMyMGE5MzIiIHN0cm9rZS13aWR0aD0iLjc3Nzc4Ii8+CiAgPHBhdGggZD0ibTkyLjYwNSAxMjcuNTRjMC45NDk3OCAwIDEuNzE5OC0wLjc3MDA2IDEuNzE5OC0xLjcxOTggMC0wLjk0OTg2LTAuNzY5OTktMS43MTk4LTEuNzE5OC0xLjcxOTgtMC45NDk4NSAwLTEuNzE5OCAwLjc2OTk5LTEuNzE5OCAxLjcxOTggMCAwLjk0OTc4IDAuNzY5OTkgMS43MTk4IDEuNzE5OCAxLjcxOTgiIGZpbGw9IiMyOGQzM2YiIHN0cm9rZS13aWR0aD0iLjc2NDcxIi8+CiA8L2c+CiA8cGF0aCBkPSJtOC4wMjU0IDMuNDE0MXYzLjU4NTljMCAwLjQxNTUyIDAuNTg0NDggMSAxIDFoMy41ODU5em0tNC42MzY3IDQuNTg1OSA0LjU4NTkgNC41ODU5di0zLjU4NTljMC0wLjQxNTUyLTAuNTg0NDgtMS0xLTF6IiBvcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIzLjc3OTUiLz4KPC9zdmc+Cg==") !important;
-	}
-
-	:root.app-focused [class*="winButtonMinMax_"]:not(:first-child):active {
-		background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KIDxnIHRyYW5zZm9ybT0ibWF0cml4KDMuNzc5NSAwIDAgMy43Nzk1IC0zNDEgLTQ2OC41MikiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgPHBhdGggZD0ibTkyLjM0IDEyNy45M2MxLjAyMjkgMCAxLjg1MjEtMC44MjkyMyAxLjg1MjEtMS44NTIxIDAtMS4wMjI5LTAuODI5MjEtMS44NTIxLTEuODUyMS0xLjg1MjEtMS4wMjI5IDAtMS44NTIxIDAuODI5MjMtMS44NTIxIDEuODUyMSAwIDEuMDIyOSAwLjgyOTIxIDEuODUyMSAxLjg1MjEgMS44NTIxIiBmaWxsPSIjMjBhOTMyIiBzdHJva2Utd2lkdGg9Ii43Nzc4MSIvPgogPC9nPgogPHBhdGggZD0ibTguMDI1NCAzLjQxNDF2My41ODU5YzAgMC40MTU1MiAwLjU4NDQ4IDEgMSAxaDMuNTg1OWwtNC41ODU5LTQuNTg1OXptLTQuNjM2NyA0LjU4NTkgNC41ODU5IDQuNTg1OXYtMy41ODU5YzAtMC40MTU1Mi0wLjU4NDQ4LTEtMS0xaC0zLjU4NTl6IiBvcGFjaXR5PSIuNSIgc3Ryb2tlLXdpZHRoPSIzLjc3OTUiLz4KPC9zdmc+Cg==") !important;
-	}
 }
 
 /* ===== Left-side layout ===== */

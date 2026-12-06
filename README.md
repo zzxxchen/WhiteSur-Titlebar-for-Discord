@@ -106,20 +106,9 @@ The left variant uses `position: fixed` to detach the button group from the righ
 
 Focused / unfocused and light / dark variants are included.
 
-## Restore icon when maximized
-
-Discord's custom titlebar does not expose the maximized state to CSS: the maximize button keeps `aria-label="Maximize"` and the same SVG in both states. The theme therefore detects a maximized window from the viewport size and swaps the green button to the restore icon:
-
-```css
-@media (min-width: 1800px) and (min-height: 950px) {
-	/* restore icon */
-}
-```
-
-The default breakpoints (`1800 × 950`) target a 1920×1080 screen. If your screen differs, adjust the two values in the theme. A very large window that is not maximized can also match; if that happens, raise the thresholds.
-
 ## Notes
 
+- Discord's custom titlebar does not expose the maximized state to CSS, so the green button cannot automatically switch to a restore icon when the window is maximized.
 - Discord experiments can change the titlebar DOM. If the buttons ever stop being styled, please open an issue.
 - Only the window buttons are restyled. Inbox, help and other titlebar icons are left alone.
 - In the left variant those other icons stay on the right, so they sit slightly closer to the window edge where the buttons used to be.
