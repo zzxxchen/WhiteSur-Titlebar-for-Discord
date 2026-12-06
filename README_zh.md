@@ -70,16 +70,23 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 }
 ```
 
-左侧版本额外提供到窗口左上角的距离。它使用同一个 inset，因此按钮上方的间距与到左边缘的间距相等：
+左侧版本会把按钮上下居中，并把标题栏其他元素让开：
 
 ```css
 :root {
-	/* 到窗口上边缘和左边缘的等距间距 */
+	/* 到左边缘的距离 */
 	--titlebar-buttons-inset: 16px;
 
-	/* 可选的单轴覆盖 */
-	--titlebar-buttons-top: var(--titlebar-buttons-inset);
-	--titlebar-buttons-left: var(--titlebar-buttons-inset);
+	/* 在 Discord 标题栏内垂直居中 */
+	--titlebar-bar-height: 32px;
+	--titlebar-buttons-top: calc((var(--titlebar-bar-height) - var(--titlebar-button-size, 16px)) / 2);
+
+	/* 把前进/后退箭头向右移，避开交通灯 */
+	--titlebar-nav-offset: 88px;
+	--titlebar-nav-top: 6px;
+
+	/* 让 help / inbox 图标离右边缘远一点 */
+	--titlebar-trailing-inset: 12px;
 }
 ```
 
@@ -97,7 +104,7 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 
 主题使用 `[class*="winButton_"]` 这样的属性选择器定位 Discord 生成的窗口按钮类名，因此 Discord 更新类名哈希后依然有效。它只改动窗口按钮本身：隐藏原来的 SVG 和伪元素图标，把 WhiteSur 交通灯图形绘制为按钮背景。右侧版本会给按钮组加一点右边距，使到右边缘的间距与按钮上方的间距一致。
 
-左侧版本用 `position: fixed` 把按钮组从右侧标题栏脱离，按到上边缘与左边缘等距的方式固定到左上角，再用 flex `order` 调整按钮顺序。它由 `scripts/build-left.py` 从右侧版本生成。
+左侧版本用 `position: fixed` 把按钮组从右侧标题栏脱离，在标题栏内垂直居中并放到左边缘，再用 flex `order` 调整按钮顺序；同时把前进/后退箭头向右移，并让 help / inbox 图标离右边缘远一点。它由 `scripts/build-left.py` 从右侧版本生成。
 
 包含窗口聚焦 / 未聚焦、亮色 / 暗色状态。
 

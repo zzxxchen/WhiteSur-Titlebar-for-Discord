@@ -70,16 +70,23 @@ Both variants expose the same button controls:
 }
 ```
 
-The left variant additionally exposes the distance from the window's top-left corner. It uses a single inset so the gap above the buttons and the gap to the left edge are the same:
+The left variant vertically centers the buttons and keeps the rest of the titlebar clear:
 
 ```css
 :root {
-	/* equal distance from the top and left window edges */
+	/* distance from the left edge */
 	--titlebar-buttons-inset: 16px;
 
-	/* optional per-axis overrides */
-	--titlebar-buttons-top: var(--titlebar-buttons-inset);
-	--titlebar-buttons-left: var(--titlebar-buttons-inset);
+	/* vertical centering inside Discord's titlebar */
+	--titlebar-bar-height: 32px;
+	--titlebar-buttons-top: calc((var(--titlebar-bar-height) - var(--titlebar-button-size, 16px)) / 2);
+
+	/* move the back/forward arrows right, clear of the traffic lights */
+	--titlebar-nav-offset: 88px;
+	--titlebar-nav-top: 6px;
+
+	/* keep the help/inbox icons away from the right edge */
+	--titlebar-trailing-inset: 12px;
 }
 ```
 
@@ -97,7 +104,7 @@ Override these in a second theme file in `~/.config/vesktop/themes`, or in Veskt
 
 The theme targets Discord's generated window-button classes with attribute selectors such as `[class*="winButton_"]`, so it keeps working when Discord changes the class hashes. Only the window controls are touched: the stock SVG and pseudo-element icon are hidden, and the WhiteSur traffic-light artwork is drawn as the button background. In the right variant the button group gets a small right margin so the horizontal gap matches the gap above the buttons.
 
-The left variant uses `position: fixed` to detach the button group from the right-anchored titlebar and place it at the top-left with equal insets from the top and left edges, then reorders the buttons with flex `order`. It is generated from the right variant by `scripts/build-left.py`.
+The left variant uses `position: fixed` to detach the button group from the right-anchored titlebar, vertically centers it in the titlebar and places it at the left edge, then reorders the buttons with flex `order`. It also shifts the back/forward arrows right and insets the help/inbox icons. It is generated from the right variant by `scripts/build-left.py`.
 
 Focused / unfocused and light / dark variants are included.
 
