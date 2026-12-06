@@ -13,11 +13,11 @@
 
 **右侧版本**
 
-![WhiteSur 交通灯在右侧](assets/preview/buttons-right.png)
+![WhiteSur 交通灯在右侧](assets/preview/right.png)
 
 **左侧版本**
 
-![WhiteSur 交通灯在左侧](assets/preview/buttons-left.png)
+![WhiteSur 交通灯在左侧](assets/preview/left.png)
 
 它来自 [WhiteSur for Discord](https://github.com/zzxxchen/WhiteSur-for-Discord) 的标题栏部分，抽成了一个自包含的小主题，可以叠加在任何其他 Discord 主题之上。
 

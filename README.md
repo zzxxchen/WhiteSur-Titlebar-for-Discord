@@ -13,11 +13,11 @@ Two independent variants are provided:
 
 **Right variant**
 
-![WhiteSur traffic lights on the right](assets/preview/buttons-right.png)
+![WhiteSur traffic lights on the right](assets/preview/right.png)
 
 **Left variant**
 
-![WhiteSur traffic lights on the left](assets/preview/buttons-left.png)
+![WhiteSur traffic lights on the left](assets/preview/left.png)
 
 This is the titlebar part of [WhiteSur for Discord](https://github.com/zzxxchen/WhiteSur-for-Discord) extracted into a small, self-contained theme, so it can be layered on top of any other Discord theme.
 
