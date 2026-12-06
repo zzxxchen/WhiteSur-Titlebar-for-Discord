@@ -43,15 +43,17 @@ left_layout = """
 /* ===== Left-side layout ===== */
 
 :root {
-\t/* Distance from the window's top-left corner */
-\t--titlebar-buttons-top: 10px;
-\t--titlebar-buttons-left: 16px;
+\t/* Equal distance from the top and left window edges */
+\t--titlebar-buttons-inset: 16px;
+\t/* Optional per-axis overrides, both default to --titlebar-buttons-inset */
+\t--titlebar-buttons-top: var(--titlebar-buttons-inset);
+\t--titlebar-buttons-left: var(--titlebar-buttons-inset);
 }
 
 [class*="winButtons_"] {
 \tposition: fixed !important;
-\ttop: var(--titlebar-buttons-top, 10px) !important;
-\tleft: var(--titlebar-buttons-left, 16px) !important;
+\ttop: var(--titlebar-buttons-top, var(--titlebar-buttons-inset, 16px)) !important;
+\tleft: var(--titlebar-buttons-left, var(--titlebar-buttons-inset, 16px)) !important;
 \tright: auto !important;
 \tbottom: auto !important;
 \tz-index: 102 !important;

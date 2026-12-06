@@ -70,12 +70,16 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 }
 ```
 
-左侧版本额外提供到窗口左上角的距离：
+左侧版本额外提供到窗口左上角的距离。它使用同一个 inset，因此按钮上方的间距与到左边缘的间距相等：
 
 ```css
 :root {
-	--titlebar-buttons-top: 10px;
-	--titlebar-buttons-left: 16px;
+	/* 到窗口上边缘和左边缘的等距间距 */
+	--titlebar-buttons-inset: 16px;
+
+	/* 可选的单轴覆盖 */
+	--titlebar-buttons-top: var(--titlebar-buttons-inset);
+	--titlebar-buttons-left: var(--titlebar-buttons-inset);
 }
 ```
 
@@ -85,7 +89,7 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 
 主题使用 `[class*="winButton_"]` 这样的属性选择器定位 Discord 生成的窗口按钮类名，因此 Discord 更新类名哈希后依然有效。它只改动窗口按钮本身：隐藏原来的 SVG 和伪元素图标，把 WhiteSur 交通灯图形绘制为按钮背景。
 
-左侧版本用 `position: fixed` 把按钮组从右侧标题栏脱离并固定到左上角，再用 flex `order` 调整按钮顺序。它由 `scripts/build-left.py` 从右侧版本生成。
+左侧版本用 `position: fixed` 把按钮组从右侧标题栏脱离，按到上边缘与左边缘等距的方式固定到左上角，再用 flex `order` 调整按钮顺序。它由 `scripts/build-left.py` 从右侧版本生成。
 
 包含窗口聚焦 / 未聚焦、亮色 / 暗色状态。
 
@@ -94,7 +98,7 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 - Discord 的实验性功能可能改变标题栏 DOM。如果按钮样式失效，欢迎提交 issue。
 - 只美化窗口按钮。收件箱、帮助等标题栏图标保持原样。
 - 左侧版本中，这些其他标题栏图标仍留在右侧，因此会比原来稍微靠近窗口右边缘。
-- 如果左上角被其他插件占用，可以调整 `--titlebar-buttons-top` 和 `--titlebar-buttons-left`。
+- 如果左上角被其他插件占用，可以调整 `--titlebar-buttons-inset`（或单轴的 `--titlebar-buttons-top` / `--titlebar-buttons-left`）。
 - 主题是纯 CSS，不修改 Discord 的任何文件。
 
 ## 卸载

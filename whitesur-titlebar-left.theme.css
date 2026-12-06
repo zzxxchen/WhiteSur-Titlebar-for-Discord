@@ -178,15 +178,17 @@ body.theme-dark:not(.app-focused) [class*="winButtonMinMax_"]:first-child:hover 
 /* ===== Left-side layout ===== */
 
 :root {
-	/* Distance from the window's top-left corner */
-	--titlebar-buttons-top: 10px;
-	--titlebar-buttons-left: 16px;
+	/* Equal distance from the top and left window edges */
+	--titlebar-buttons-inset: 16px;
+	/* Optional per-axis overrides, both default to --titlebar-buttons-inset */
+	--titlebar-buttons-top: var(--titlebar-buttons-inset);
+	--titlebar-buttons-left: var(--titlebar-buttons-inset);
 }
 
 [class*="winButtons_"] {
 	position: fixed !important;
-	top: var(--titlebar-buttons-top, 10px) !important;
-	left: var(--titlebar-buttons-left, 16px) !important;
+	top: var(--titlebar-buttons-top, var(--titlebar-buttons-inset, 16px)) !important;
+	left: var(--titlebar-buttons-left, var(--titlebar-buttons-inset, 16px)) !important;
 	right: auto !important;
 	bottom: auto !important;
 	z-index: 102 !important;
