@@ -27,8 +27,6 @@ This is the titlebar part of [WhiteSur for Discord](https://github.com/zzxxchen/
 
   Discord's custom titlebar is what contains the window buttons. Without it the OS draws native window controls and there is nothing for the theme to style.
 
-- Discord UI language set to **English (US)** is recommended. When the window is maximized, the restore glyph is selected with Discord's `Restore` aria-label.
-
 ## Installation
 
 Pick **one** variant and enable only that one.
@@ -107,6 +105,18 @@ The theme targets Discord's generated window-button classes with attribute selec
 The left variant uses `position: fixed` to detach the button group from the right-anchored titlebar, vertically centers it in the titlebar and places it at the left edge, then reorders the buttons with flex `order`. It also shifts the back/forward arrows right and insets the help/inbox icons. It is generated from the right variant by `scripts/build-left.py`.
 
 Focused / unfocused and light / dark variants are included.
+
+## Restore icon when maximized
+
+Discord's custom titlebar does not expose the maximized state to CSS: the maximize button keeps `aria-label="Maximize"` and the same SVG in both states. The theme therefore detects a maximized window from the viewport size and swaps the green button to the restore icon:
+
+```css
+@media (min-width: 1800px) and (min-height: 950px) {
+	/* restore icon */
+}
+```
+
+The default breakpoints (`1800 × 950`) target a 1920×1080 screen. If your screen differs, adjust the two values in the theme. A very large window that is not maximized can also match; if that happens, raise the thresholds.
 
 ## Notes
 

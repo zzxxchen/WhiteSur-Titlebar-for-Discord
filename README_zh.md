@@ -27,8 +27,6 @@
 
   窗口按钮位于 Discord 自绘的标题栏里。如果不启用，窗口按钮由系统绘制，主题没有可修改的对象。
 
-- 建议将 Discord 界面语言设为 **English (US)**。窗口最大化时，还原图标通过 Discord 的 `Restore` aria-label 识别。
-
 ## 安装
 
 选择**其中一个**版本，只启用一个。
@@ -107,6 +105,18 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 左侧版本用 `position: fixed` 把按钮组从右侧标题栏脱离，在标题栏内垂直居中并放到左边缘，再用 flex `order` 调整按钮顺序；同时把前进/后退箭头向右移，并让 help / inbox 图标离右边缘远一点。它由 `scripts/build-left.py` 从右侧版本生成。
 
 包含窗口聚焦 / 未聚焦、亮色 / 暗色状态。
+
+## 最大化时的还原图标
+
+Discord 的自绘标题栏没有向 CSS 暴露“已最大化”状态：最大化按钮在两种状态下都保持 `aria-label="Maximize"`，SVG 也不变。因此主题用窗口尺寸来判断最大化，并把绿色按钮换成还原图标：
+
+```css
+@media (min-width: 1800px) and (min-height: 950px) {
+	/* 还原图标 */
+}
+```
+
+默认断点（`1800 × 950`）针对 1920×1080 屏幕。如果屏幕不同，请调整主题里的这两个值。未最大化但窗口很大时也可能命中；如果出现这种情况，把阈值调高。
 
 ## 说明
 
