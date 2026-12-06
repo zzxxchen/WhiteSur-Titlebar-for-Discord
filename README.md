@@ -27,6 +27,8 @@ This is the titlebar part of [WhiteSur for Discord](https://github.com/zzxxchen/
 
   Discord's custom titlebar is what contains the window buttons. Without it the OS draws native window controls and there is nothing for the theme to style.
 
+- Discord UI language set to **English (US)** is recommended. When the window is maximized, the restore glyph is selected with Discord's `Restore` aria-label.
+
 ## Installation
 
 Pick **one** variant and enable only that one.
@@ -108,7 +110,6 @@ Focused / unfocused and light / dark variants are included.
 
 ## Notes
 
-- Discord's custom titlebar does not expose the maximized state to CSS, so the green button cannot automatically switch to a restore icon when the window is maximized.
 - Discord experiments can change the titlebar DOM. If the buttons ever stop being styled, please open an issue.
 - Only the window buttons are restyled. Inbox, help and other titlebar icons are left alone.
 - In the left variant those other icons stay on the right, so they sit slightly closer to the window edge where the buttons used to be.

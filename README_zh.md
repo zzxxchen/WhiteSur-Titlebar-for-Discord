@@ -27,6 +27,8 @@
 
   窗口按钮位于 Discord 自绘的标题栏里。如果不启用，窗口按钮由系统绘制，主题没有可修改的对象。
 
+- 建议将 Discord 界面语言设为 **English (US)**。窗口最大化时，还原图标通过 Discord 的 `Restore` aria-label 识别。
+
 ## 安装
 
 选择**其中一个**版本，只启用一个。
@@ -108,7 +110,6 @@ https://raw.githubusercontent.com/zzxxchen/WhiteSur-Titlebar-for-Discord/main/wh
 
 ## 说明
 
-- Discord 的自绘标题栏没有向 CSS 暴露最大化状态，所以窗口最大化时绿色按钮无法自动切换为还原图标。
 - Discord 的实验性功能可能改变标题栏 DOM。如果按钮样式失效，欢迎提交 issue。
 - 只美化窗口按钮。收件箱、帮助等标题栏图标保持原样。
 - 左侧版本中，这些其他标题栏图标仍留在右侧，因此会比原来稍微靠近窗口右边缘。
